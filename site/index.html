@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -8,38 +8,72 @@
   body { font-family: Georgia, 'Times New Roman', serif; margin: 0; background: #f7f9fa; color: #0f1419; }
   main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
   h1 { font-size: 34px; margin: 0 0 6px; }
-  .sub { color: #536471; font-size: 17px; margin: 0 0 36px; }
-  .card { background: #ffffff; border: 1px solid #e3e8eb; border-radius: 14px; padding: 28px; }
+  .sub { color: #536471; font-size: 17px; margin: 0 0 10px; }
+  .intro { line-height: 1.55; margin: 0 0 14px; }
+  .top-links { margin: 0 0 36px; }
+  .top-links a { color: #0f6caf; margin-right: 14px; }
+  .card { background: #ffffff; border: 1px solid #e3e8eb; border-radius: 14px; padding: 28px; margin-bottom: 24px; }
   .card h2 { margin: 0 0 4px; font-size: 24px; }
   .card .tag { color: #0f6caf; font-size: 14px; margin: 0 0 16px; }
   .card p { line-height: 1.55; }
   ul { line-height: 1.7; padding-left: 20px; }
   .links a { display: inline-block; margin: 10px 14px 0 0; color: #0f6caf; }
+  .certs { margin-top: 36px; }
+  .certs h2 { font-size: 20px; margin: 0 0 6px; }
+  .certs p { color: #536471; line-height: 1.55; margin: 0; }
   footer { color: #536471; font-size: 14px; margin-top: 40px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Daniel Opio</h1>
-  <p class="sub">Cloud engineering portfolio. Three production-style projects on AWS, each built with Terraform and shipped through CI/CD.</p>
+  <p class="sub">Cloud and Network Engineer · AWS Certified Solutions Architect – Associate · Cisco CCNA</p>
+  <p class="intro">I build AWS infrastructure with Terraform and ship it through CI/CD. My background is networking and security, so I care about what is reachable, what is not, and how to prove it.</p>
+  <p class="top-links">
+    <a href="https://github.com/danielopio">GitHub</a>
+    <a href="mailto:dopio@privacybytes.net">Email</a>
+  </p>
+
+  <p class="intro">Two production-style projects on AWS, each built with Terraform.</p>
 
   <div class="card">
-    <h2>Project 1: Serverless SaaS API</h2>
-    <p class="tag">API Gateway - Lambda - DynamoDB - Cognito - Terraform - GitHub Actions</p>
-    <p>A multi-user API with real sign-in. Users register with Amazon Cognito, and the API serves each user only their own items. A second user cannot read the first user's data, even by guessing an item's ID.</p>
+    <h2>Three-tier web app with an event-driven order pipeline</h2>
+    <p class="tag">ECS Fargate · ALB · RDS PostgreSQL · SQS · Lambda · EventBridge · Step Functions · Terraform</p>
+    <p>A containerised app in a custom VPC, with a private database and an asynchronous order pipeline. Orders return instantly and are processed in the background.</p>
     <ul>
-      <li>Infrastructure as code: every resource created by Terraform, state in S3 with locking</li>
-      <li>Authentication: Cognito user pool, JWT authorizer on the API, per-user ownership enforced in the Lambda</li>
-      <li>CI/CD: pull requests run plan; merges apply; GitHub signs in to AWS with OIDC, no stored access keys</li>
-      <li>Verified live: requests without a valid token return 401; users see only their own items</li>
+      <li>Database has no public address; security groups admit only the app and two Lambdas</li>
+      <li>Duplicate messages absorbed idempotently, verified by replaying a live order</li>
+      <li>Bad orders rejected and parked in a dead-letter queue, then redriven to completion</li>
+      <li>Database password rotated live with no redeploy or restart</li>
+      <li>Deployed by GitHub Actions through OIDC, with CloudWatch alarms on the dead-letter queue, ALB 5xx and Lambda errors</li>
     </ul>
     <p class="links">
-      <a href="https://github.com/danielopio/serverless-saas-api">Source code and README</a>
+      <a href="https://github.com/danielopio/three-tier-app">Source and README</a>
+      <a href="http://three-tier-app-alb-2084908266.us-east-2.elb.amazonaws.com">Live app (runs for demos and is destroyed between them, so this link is live only while a demo is up)</a>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Serverless SaaS API</h2>
+    <p class="tag">API Gateway · Lambda · DynamoDB · Cognito · Terraform · GitHub Actions</p>
+    <p>A multi-user API with real sign-in. Each user sees only their own data, even if they guess another user's item ID.</p>
+    <ul>
+      <li>Every resource in Terraform, state in S3 with locking</li>
+      <li>Pull requests run plan, merges apply, and a smoke test must get a 401 or the deploy fails</li>
+      <li>GitHub signs in to AWS through OIDC; no access keys stored anywhere</li>
+    </ul>
+    <p class="links">
+      <a href="https://github.com/danielopio/serverless-saas-api">Source and README</a>
       <a href="https://w9c5dlgrik.execute-api.us-east-2.amazonaws.com/items?id=demo">Live API (returns 401 without a token, by design)</a>
     </p>
   </div>
 
-  <footer>This page is hosted on Amazon S3 and delivered by Amazon CloudFront, deployed by the same Terraform and pipeline as the project above.</footer>
+  <div class="certs">
+    <h2>Certifications</h2>
+    <p>AWS Certified Solutions Architect – Associate · Cisco CCNA · Graduate Diploma in Cybersecurity and AI Governance Frameworks (2020)</p>
+  </div>
+
+  <footer>This page is a static site on S3 behind CloudFront, deployed with Terraform.</footer>
 </main>
 </body>
 </html>
