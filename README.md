@@ -10,6 +10,20 @@ Amazon Cognito user pool: sign-up and sign-in, issues ID tokens (JWTs)
 Amazon API Gateway (HTTP API): checks the token on every request with a JWT authorizer
 AWS Lambda (Python 3.12): the application code; reads the caller's identity from the verified token and stamps it on their items
 Amazon DynamoDB: item storage, on-demand billing
+    Client with a Cognito ID token (JWT)
+        |
+        v
+    API Gateway HTTP API, JWT authorizer checks the token
+        |
+        v
+    Lambda (Python 3.12), reads the caller's sub from the token
+        |
+        v
+    DynamoDB, items stored with the caller's sub as owner
+
+    Sign-up and sign-in happen in the Cognito user pool.
+    Deploys run from GitHub Actions over OIDC. No AWS keys are stored.
+    The portfolio page is a static file on S3, served by CloudFront.
 Live endpoint: https://w9c5dlgrik.execute-api.us-east-2.amazonaws.com
 
 Portfolio page: https://d2tqd0ztcnap0y.cloudfront.net
@@ -34,6 +48,21 @@ src/app.py : the Lambda handler
 Try it
 Sign in from the AWS CLI to get a token, then call the API with it. A request with no token, or a bad token, gets a 401.
 
+Trade-offs I made on purpose
+HTTP API instead of REST API: cheaper and simpler. REST API adds API keys, usage plans and WAF integration, none of which this project needs.
+DynamoDB on-demand instead of provisioned capacity: nothing to size or manage, and the cost follows actual use.
+One Lambda function for both routes: a small API stays easy to deploy and read. A growing SaaS would split functions by area.
+Ownership as an item attribute, checked in the Lambda, instead of a table per user or a key redesign: the Day 2 table shape survived, and isolation is enforced where the verified identity is.
+A smoke test in the pipeline instead of a full test suite, for now: one real call that must return 401 proves the deployed API is up and locked. A fuller suite is on the roadmap.
+
+Rough monthly cost
+Everything here is pay-per-use, and nothing runs around the clock:
+API Gateway HTTP API: $1 per million requests
+Lambda: $0.20 per million requests, plus pennies of compute
+DynamoDB on-demand: pennies at this scale
+Cognito: the free tier covers this user pool
+S3 and CloudFront for the portfolio page: pennies
+Total: under $1 a month at portfolio traffic.
 What broke, and how I fixed it
 Day 1: creating the Terraform state bucket in us-east-1 was denied by an organization policy (service control policy). The account's unrestricted home region is us-east-2, so the whole project moved there.
 Day 2: terraform init failed with "No valid credential sources found" because the S3 backend does not inherit the provider's profile. Fixed by setting the profile in the backend block, and switching state locking to the S3 lockfile. (Day 4 removed the profile from the files again, because GitHub's runners have no laptop profile; the laptop now supplies it through the AWS_PROFILE setting.)
@@ -44,4 +73,5 @@ Day 4: the format check then failed on cicd.tf, which a scripted edit had rewrit
 Roadmap
 Refresh tokens and password reset polish
 A fuller automated test suite for the Lambda (today the pipeline runs one smoke test)
+
 
