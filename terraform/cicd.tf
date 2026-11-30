@@ -1,4 +1,4 @@
-data "aws_caller_identity" "current" {}
+﻿data "aws_caller_identity" "current" {}
 
 resource "aws_iam_openid_connect_provider" "github" {
   url             = "https://token.actions.githubusercontent.com"
@@ -23,7 +23,7 @@ resource "aws_iam_role" "github_deploy" {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           }
           StringLike = {
-            "token.actions.githubusercontent.com:sub" = "repo:danielopio/serverless-saas-api:*"
+            "token.actions.githubusercontent.com:sub" = "repo:danielopio@362795156/serverless-saas-api@1477075373:*"
           }
         }
       }
@@ -98,3 +98,4 @@ resource "aws_iam_role_policy" "github_deploy" {
     ]
   })
 }
+

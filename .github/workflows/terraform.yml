@@ -19,12 +19,6 @@ jobs:
         working-directory: terraform
     steps:
       - uses: actions/checkout@v4
-      - name: Debug OIDC claims
-        working-directory: .
-        run: |
-          TOKEN=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
-          PAYLOAD=$(echo "$TOKEN" | cut -d. -f2)
-          python3 -c "import base64,sys; s=sys.argv[1]; s += '=' * (-len(s) % 4); print(base64.urlsafe_b64decode(s).decode())" "$PAYLOAD"
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::330907588959:role/serverless-saas-api-github-deploy
@@ -45,12 +39,6 @@ jobs:
         working-directory: terraform
     steps:
       - uses: actions/checkout@v4
-      - name: Debug OIDC claims
-        working-directory: .
-        run: |
-          TOKEN=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
-          PAYLOAD=$(echo "$TOKEN" | cut -d. -f2)
-          python3 -c "import base64,sys; s=sys.argv[1]; s += '=' * (-len(s) % 4); print(base64.urlsafe_b64decode(s).decode())" "$PAYLOAD"
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::330907588959:role/serverless-saas-api-github-deploy
