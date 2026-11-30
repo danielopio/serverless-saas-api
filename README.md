@@ -12,6 +12,8 @@ AWS Lambda (Python 3.12): the application code; reads the caller's identity from
 Amazon DynamoDB: item storage, on-demand billing
 Live endpoint: https://w9c5dlgrik.execute-api.us-east-2.amazonaws.com
 
+Portfolio page: https://d2tqd0ztcnap0y.cloudfront.net
+
 How auth works
 A user signs in to the Cognito user pool and receives an ID token.
 The client sends the token in the Authorization header.
@@ -40,6 +42,6 @@ Day 3 design note: the DynamoDB table key did not change. Ownership is an attrib
 Day 4: the first pipeline run failed at AWS sign-in: "Not authorized to perform sts:AssumeRoleWithWebIdentity". The deploy role's trust policy expected the GitHub token's subject as repo:owner/repo, but GitHub now issues the subject with immutable ID numbers (repo:owner@id/repo@id:ref:...). A temporary debug step printed the token's claims, the real subject was visible, and the trust policy now matches the ID form, which is also safer because an ID cannot be reused after a rename.
 Day 4: the format check then failed on cicd.tf, which a scripted edit had rewritten in Windows style. Fixed with terraform fmt. The pipeline now enforces formatting on every run, so this class of failure surfaces before merge instead of after.
 Roadmap
-Small portfolio page on S3 + CloudFront (Week 1 close-out)
 Refresh tokens and password reset polish
 A fuller automated test suite for the Lambda (today the pipeline runs one smoke test)
+

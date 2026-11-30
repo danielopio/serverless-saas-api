@@ -99,3 +99,25 @@ resource "aws_iam_role_policy" "github_deploy" {
   })
 }
 
+
+resource "aws_iam_role_policy" "github_deploy_site" {
+  name = "serverless-saas-api-github-deploy-site"
+  role = aws_iam_role.github_deploy.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid      = "SiteBucket"
+        Effect   = "Allow"
+        Action   = ["s3:*"]
+        Resource = [aws_s3_bucket.site.arn, "${aws_s3_bucket.site.arn}/*"]
+      },
+      {
+        Sid      = "CloudFront"
+        Effect   = "Allow"
+        Action   = ["cloudfront:*"]
+        Resource = "*"
+      }
+    ]
+  })
+}
