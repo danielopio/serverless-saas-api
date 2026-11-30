@@ -1,4 +1,4 @@
-﻿terraform {
+terraform {
   required_version = ">= 1.5.0"
 
   required_providers {
@@ -18,6 +18,6 @@
     region       = "us-east-2"
     encrypt      = true
     use_lockfile = true
-    profile      = "dev"
   }
 }
+

@@ -1,6 +1,5 @@
-﻿provider "aws" {
-  region  = var.aws_region
-  profile = "dev"
+provider "aws" {
+  region = var.aws_region
 }
 resource "aws_dynamodb_table" "items" {
   name         = "${var.project}-items"
@@ -88,19 +87,19 @@ resource "aws_apigatewayv2_integration" "lambda" {
 }
 
 resource "aws_apigatewayv2_route" "post_items" {
-  api_id    = aws_apigatewayv2_api.http.id
-  route_key = "POST /items"
+  api_id             = aws_apigatewayv2_api.http.id
+  route_key          = "POST /items"
   authorization_type = "JWT"
   authorizer_id      = aws_apigatewayv2_authorizer.jwt.id
-  target    = "integrations/${aws_apigatewayv2_integration.lambda.id}"
+  target             = "integrations/${aws_apigatewayv2_integration.lambda.id}"
 }
 
 resource "aws_apigatewayv2_route" "get_items" {
-  api_id    = aws_apigatewayv2_api.http.id
-  route_key = "GET /items"
+  api_id             = aws_apigatewayv2_api.http.id
+  route_key          = "GET /items"
   authorization_type = "JWT"
   authorizer_id      = aws_apigatewayv2_authorizer.jwt.id
-  target    = "integrations/${aws_apigatewayv2_integration.lambda.id}"
+  target             = "integrations/${aws_apigatewayv2_integration.lambda.id}"
 }
 
 resource "aws_apigatewayv2_stage" "default" {
@@ -116,4 +115,5 @@ resource "aws_lambda_permission" "apigw" {
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_apigatewayv2_api.http.execution_arn}/*/*"
 }
+
 

@@ -1,4 +1,4 @@
-﻿resource "aws_cognito_user_pool" "users" {
+resource "aws_cognito_user_pool" "users" {
   name = "${var.project}-users"
 
   username_attributes      = ["email"]

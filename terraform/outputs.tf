@@ -1,4 +1,4 @@
-﻿output "table_name" {
+output "table_name" {
   value = aws_dynamodb_table.items.name
 }
 
@@ -20,4 +20,8 @@ output "cognito_client_id" {
 
 output "cognito_issuer" {
   value = "https://cognito-idp.${var.aws_region}.amazonaws.com/${aws_cognito_user_pool.users.id}"
+}
+
+output "github_deploy_role_arn" {
+  value = aws_iam_role.github_deploy.arn
 }
