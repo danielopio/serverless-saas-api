@@ -1,5 +1,3 @@
-﻿# Serverless SaaS API
-https://l.meta.ai/?u=https%3A%2F%2Fgithub.com%2Fdanielopio%2Fserverless-saas-api%2Factions%2Fworkflows%2Fterraform.yml%2Fbadge.svg&h=AUD5i5PgfOmfoXWq6C1D8PeJz-Dl3ew08NkBA7ASj9-GTfG8YhOF2Fx-o8RBFbe11fKO7RPrYrO6bqaB2nHEB1QGVc_QbtT2oiIf9g_O0yV4aDHQFAqjUAA small multi-user API on AWS, built with Terraform. Users sign in with Amazon Cognito, and the API only serves each user their own items.
 
 Architecture
 Amazon Cognito user pool: sign-up and sign-in, issues ID tokens (JWTs)
