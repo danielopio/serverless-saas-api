@@ -1,38 +1,41 @@
 ﻿# Serverless SaaS API
 
-A serverless REST API on AWS, built and deployed entirely with Terraform.
-
-**Live endpoint:** https://w9c5dlgrik.execute-api.us-east-2.amazonaws.com
+A small multi-user API on AWS, built with Terraform. Users sign in with Amazon Cognito, and the API only serves each user their own items.
 
 ## Architecture
 
-API Gateway (HTTP API) -> Lambda (Python 3.12) -> DynamoDB (on-demand)
+- Amazon Cognito user pool: sign-up and sign-in, issues ID tokens (JWTs)
+- Amazon API Gateway (HTTP API): checks the token on every request with a JWT authorizer
+- AWS Lambda (Python 3.12): the application code; reads the caller's identity from the verified token and stamps it on their items
+- Amazon DynamoDB: item storage, on-demand billing
 
-- POST /items creates an item: send {"name": "..."}, get the item back with a generated id
-- GET /items?id=<id> fetches one item; an unknown id returns {"error": "item not found"}
-- The Lambda IAM role can only PutItem and GetItem on this one table, plus write CloudWatch logs
-- Terraform state is remote: S3 backend with S3 native lockfile locking, region us-east-2
+Live endpoint: https://w9c5dlgrik.execute-api.us-east-2.amazonaws.com
 
-## Layout
+## How auth works
 
-- terraform/ - all infrastructure (backend.tf, variables.tf, main.tf, outputs.tf)
-- src/app.py - the Lambda handler (table name comes from the TABLE_NAME environment variable)
+1. A user signs in to the Cognito user pool and receives an ID token.
+2. The client sends the token in the Authorization header.
+3. API Gateway verifies the token against the pool before the request reaches the code.
+4. The Lambda reads the user's sub (their permanent ID in the pool) from the verified claims. Items are stored with that sub as owner, and a read only succeeds when the owner matches. One user cannot read another user's item, even by guessing its ID.
+
+## Repository layout
+
+- terraform/ : all infrastructure as code (backend.tf, main.tf, auth.tf, variables.tf, outputs.tf)
+- src/app.py : the Lambda handler
 
 ## Try it
 
-Create an item:
-curl -X POST "https://w9c5dlgrik.execute-api.us-east-2.amazonaws.com/items" -H "Content-Type: application/json" -d "{\"name\": \"first item\"}"
-
-Fetch it back:
-curl "https://w9c5dlgrik.execute-api.us-east-2.amazonaws.com/items?id=<id>"
+Sign in from the AWS CLI to get a token, then call the API with it. A request with no token, or a bad token, gets a 401.
 
 ## What broke, and how I fixed it
 
-1. **S3 bucket creation in us-east-1 was denied by an organization SCP** (AdvancedModeRegionRestrictionSecurityControlPolicy, found with aws organizations describe-policy). The build moved to us-east-2, the account's unrestricted home region.
-2. **terraform init failed with "No valid credential sources found."** The S3 backend does not inherit the AWS provider's profile setting. Added profile = "dev" to the backend block, and replaced the deprecated DynamoDB lock-table setting with S3 native locking (use_lockfile = true).
-3. **The first curl POST returned 500 "Internal Server Error."** PowerShell 5.1 strips quote marks from arguments passed to native programs, so the JSON body arrived mangled and the handler's JSON parse failed. Fixed with curl.exe's stop-parsing flag (--%) and escaped quotes. The same request from a bash terminal worked first try, which is how I knew the API was not at fault.
+1. Day 1: creating the Terraform state bucket in us-east-1 was denied by an organization policy (service control policy). The account's unrestricted home region is us-east-2, so the whole project moved there.
+2. Day 2: terraform init failed with "No valid credential sources found" because the S3 backend does not inherit the provider's profile. Fixed by setting the profile in the backend block, and switching state locking to the S3 lockfile.
+3. Day 2: the first POST from PowerShell returned a 500 because PowerShell strips quote marks from arguments to native programs, mangling the JSON body. Fixed with curl.exe --% and escaped quotes.
+4. Day 3 design note: the DynamoDB table key did not change. Ownership is an attribute on each item, checked in the Lambda against the token's sub. The two public test items from Day 2 have no owner, so the locked API now returns "item not found" for them to everyone, which is the correct behavior.
 
 ## Roadmap
 
-- Cognito sign-up and login, with the routes locked behind authentication
-- GitHub Actions CI/CD: OIDC credentials, plan on pull request, apply on merge
+- GitHub Actions CI/CD: plan on pull request, apply on merge (Day 4)
+- Small portfolio page on S3 + CloudFront
+- Refresh tokens and password reset polish
