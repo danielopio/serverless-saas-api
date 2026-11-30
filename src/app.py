@@ -2,6 +2,8 @@
 import os
 import uuid
 
+from datetime import datetime, timezone
+
 import boto3
 
 dynamodb = boto3.resource("dynamodb")
@@ -25,9 +27,9 @@ def handler(event, context):
         name = body.get("name")
         if not name:
             return response(400, {"error": "name is required"})
-        item = {"id": str(uuid.uuid4()), "name": name, "owner": sub}
+        item = {"id": str(uuid.uuid4()), "name": name, "owner": sub, "createdAt": datetime.now(timezone.utc).isoformat()}
         table.put_item(Item=item)
-        return response(201, {"id": item["id"], "name": name})
+        return response(201, {"id": item["id"], "name": name, "createdAt": item["createdAt"]})
 
     if method == "GET":
         item_id = (event.get("queryStringParameters") or {}).get("id")
@@ -37,7 +39,7 @@ def handler(event, context):
         item = result.get("Item")
         if not item or item.get("owner") != sub:
             return response(404, {"error": "item not found"})
-        return response(200, {"id": item["id"], "name": item["name"]})
+        return response(200, {"id": item["id"], "name": item["name"], "createdAt": item.get("createdAt")})
 
     return response(405, {"error": "method not allowed"})
 
@@ -48,3 +50,4 @@ def response(status, body):
         "headers": {"Content-Type": "application/json"},
         "body": json.dumps(body),
     }
+
