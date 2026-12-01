@@ -6,86 +6,104 @@
 <title>Daniel Opio - Cloud Engineering Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  body { font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; background: #f4f6f8; color: #0f1419; -webkit-font-smoothing: antialiased; }
-  main { max-width: 780px; margin: 0 auto; padding: 64px 24px 72px; }
-  h1 { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
-  .sub { color: #0f6caf; font-size: 16px; font-weight: 600; margin: 0 0 16px; }
-  .intro { font-size: 17px; line-height: 1.6; color: #2b3a44; margin: 0 0 24px; max-width: 640px; }
-  .top-links { margin: 0 0 48px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; }
-  .btn-primary { background: #0f1419; color: #ffffff; }
-  .btn-primary:hover { background: #2b3a44; }
-  .btn-outline { background: #ffffff; color: #0f1419; border: 1.5px solid #0f1419; }
-  .btn-outline:hover { background: #eef3f6; }
-  .card { background: #ffffff; border: 1px solid #e3e8eb; border-top: 4px solid #0f6caf; border-radius: 14px; padding: 30px; margin-bottom: 26px; box-shadow: 0 2px 10px rgba(15, 20, 25, 0.05); }
-  .card h2 { margin: 0 0 12px; font-size: 23px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
-  .tags { margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .tags span { background: #eef4f9; color: #0f6caf; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
-  .card p { line-height: 1.6; color: #2b3a44; margin: 0 0 14px; }
-  ul { line-height: 1.65; padding-left: 20px; margin: 0 0 6px; color: #2b3a44; }
-  li { margin-bottom: 5px; }
-  .links { margin-top: 18px; padding-top: 16px; border-top: 1px solid #eef1f3; display: flex; gap: 10px; flex-wrap: wrap; }
+  body { font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; background: #faf7f1; color: #16233a; -webkit-font-smoothing: antialiased; }
+  main { max-width: 800px; margin: 0 auto; padding: 40px 20px 56px; }
+  .panel { background: #ffffff; border: 1px solid #e7e1d6; border-radius: 16px; padding: 48px 44px 40px; box-shadow: 0 2px 14px rgba(22, 35, 58, 0.05); }
+  h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+  .role { font-size: 19px; font-weight: 600; color: #0f6caf; margin: 0 0 4px; }
+  .creds { color: #5a6b7d; font-size: 15px; margin: 0 0 18px; }
+  .intro { font-size: 16.5px; line-height: 1.65; color: #33465c; margin: 0 0 26px; }
+  .top-links { margin: 0 0 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 22px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; }
+  .btn-primary { background: #16233a; color: #ffffff; }
+  .btn-primary:hover { background: #2a3d5c; }
+  .btn-outline { background: #ffffff; color: #16233a; border: 1.5px solid #16233a; }
+  .btn-outline:hover { background: #f2f5f8; }
+  h2 { font-size: 15px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #0f6caf; margin: 44px 0 6px; }
+  .project { padding: 22px 0 6px; border-top: 1px solid #eee8db; margin-top: 18px; }
+  .project h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 12px; }
+  .stack { margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack span { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f0f4f8; color: #33526e; font-size: 12.5px; font-weight: 500; padding: 4px 9px; border-radius: 6px; }
+  .project p { line-height: 1.65; color: #33465c; margin: 0 0 14px; }
+  ul { line-height: 1.65; padding-left: 20px; margin: 0 0 16px; color: #33465c; }
+  li { margin-bottom: 7px; }
+  li .lbl { color: #0f6caf; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0 0 8px; }
   .links a { display: inline-block; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; background: #0f6caf; color: #ffffff; }
   .links a:hover { background: #0b5589; }
   .links a.secondary { background: #eef4f9; color: #0f6caf; }
   .links a.secondary:hover { background: #ddebf5; }
-  .certs { margin-top: 44px; }
-  .certs h2 { font-size: 19px; font-weight: 800; margin: 0 0 8px; }
-  .certs p { color: #536471; line-height: 1.6; margin: 0; font-size: 15px; }
-  footer { color: #8a9aa5; font-size: 13.5px; margin-top: 48px; }
+  .note { font-size: 13.5px; color: #7c8b9a; font-style: italic; margin: 0 0 6px; }
+  .plain-list { list-style: none; padding-left: 0; }
+  .plain-list li { margin-bottom: 6px; }
+  hr.sep { border: none; border-top: 1px solid #eee8db; margin: 40px 0 0; }
+  footer { color: #8a97a5; font-size: 13.5px; margin-top: 18px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Daniel Opio</h1>
-  <p class="sub">Cloud and Network Engineer · AWS Certified Solutions Architect – Associate · Cisco CCNA</p>
-  <p class="intro">I build AWS infrastructure with Terraform and ship it through CI/CD. My background is networking and security, so I care about what is reachable, what isn't, and how to prove it.</p>
-  <p class="top-links">
-    <a class="btn btn-primary" href="https://github.com/danielopio">GitHub</a>
-    <a class="btn btn-outline" href="mailto:danielbopio@gmail.com">Email</a>
-  </p>
-
-  <div class="card">
-    <h2>Three-tier web app with an event-driven order pipeline</h2>
-    <p class="tags"><span>ECS Fargate</span><span>ALB</span><span>RDS PostgreSQL</span><span>SQS</span><span>Lambda</span><span>EventBridge</span><span>Step Functions</span><span>Terraform</span></p>
-    <p>A containerised app in a custom VPC, with a private database and an asynchronous order pipeline. Orders return instantly and are processed in the background.</p>
-    <ul>
-      <li>Database has no public address; security groups admit only the app and two Lambdas</li>
-      <li>Duplicate messages absorbed idempotently, verified by replaying a live order</li>
-      <li>Bad orders rejected and parked in a dead-letter queue, then redriven to completion</li>
-      <li>Database password rotated live with no redeploy or restart</li>
-      <li>Deployed by GitHub Actions through OIDC, with CloudWatch alarms on the dead-letter queue, ALB 5xx and Lambda errors</li>
-    </ul>
-    <p class="links">
-      <a href="https://github.com/danielopio/three-tier-app">Source and README</a>
-      <a class="secondary" href="http://three-tier-app-alb-2084908266.us-east-2.elb.amazonaws.com">Live app (runs for demos and is destroyed between them, so this link is live only while a demo is up)</a>
+  <div class="panel">
+    <h1>Daniel Opio</h1>
+    <p class="role">Cloud &amp; Network Engineer</p>
+    <p class="creds">AWS Certified Solutions Architect – Associate · Cisco CCNA</p>
+    <p class="intro">I build secure AWS infrastructure with Terraform and CI/CD. My background in networking and security shapes how I design access boundaries, handle failures, and verify changes.</p>
+    <p class="top-links">
+      <a class="btn btn-primary" href="mailto:danielbopio@gmail.com">Email me</a>
+      <a class="btn btn-outline" href="https://github.com/danielopio">GitHub projects</a>
     </p>
-  </div>
 
-  <div class="card">
-    <h2>Serverless SaaS API</h2>
-    <p class="tags"><span>API Gateway</span><span>Lambda</span><span>DynamoDB</span><span>Cognito</span><span>Terraform</span><span>GitHub Actions</span></p>
-    <p>A multi-user API with real sign-in. Each user sees only their own data, even if they guess another user's item ID.</p>
-    <ul>
-      <li>Every resource in Terraform, state in S3 with locking</li>
-      <li>Pull requests run plan, merges apply, and a smoke test must get a 401 or the deploy fails</li>
-      <li>GitHub signs in to AWS through OIDC; no access keys stored anywhere</li>
-    </ul>
-    <p class="links">
-      <a href="https://github.com/danielopio/serverless-saas-api">Source and README</a>
-      <a class="secondary" href="https://w9c5dlgrik.execute-api.us-east-2.amazonaws.com/items?id=demo">Live API (returns 401 without a token, by design)</a>
-    </p>
-  </div>
+    <h2>Featured work</h2>
 
-  <div class="certs">
+    <div class="project">
+      <h3>Three-tier application with event-driven order processing</h3>
+      <p class="stack"><span>ECS Fargate</span><span>ALB</span><span>RDS PostgreSQL</span><span>SQS</span><span>Lambda</span><span>EventBridge</span><span>Step Functions</span><span>Terraform</span></p>
+      <p>A containerized application in a custom VPC with a private database. Orders are accepted quickly, then processed asynchronously in the background.</p>
+      <ul>
+        <li><span class="lbl">Security:</span> The database has no public address; security groups allow access only from the app and two Lambda functions.</li>
+        <li><span class="lbl">Reliability:</span> Duplicate messages are handled idempotently. Invalid orders go to a dead-letter queue and can be redriven.</li>
+        <li><span class="lbl">Operations:</span> Rotated the database password without a redeploy or restart. GitHub Actions deploys through OIDC, with CloudWatch alarms for queue depth, ALB errors, and Lambda failures.</li>
+      </ul>
+      <p class="links">
+        <a href="https://github.com/danielopio/three-tier-app">Source and README</a>
+        <a class="secondary" href="http://three-tier-app-alb-2084908266.us-east-2.elb.amazonaws.com/">Live demo</a>
+      </p>
+      <p class="note">The demo is available while a demo run is active.</p>
+    </div>
+
+    <div class="project">
+      <h3>Serverless multi-user API</h3>
+      <p class="stack"><span>API Gateway</span><span>Lambda</span><span>DynamoDB</span><span>Cognito</span><span>Terraform</span><span>GitHub Actions</span></p>
+      <p>An authenticated API where each user can access only their own items—even if they try another user’s item ID.</p>
+      <ul>
+        <li><span class="lbl">Access control:</span> User identity is checked before returning a resource.</li>
+        <li><span class="lbl">Infrastructure:</span> Terraform manages the resources; state is stored in S3 with locking.</li>
+        <li><span class="lbl">Delivery:</span> Pull requests run a Terraform plan; merges apply changes. A smoke check confirms unauthenticated requests are rejected. GitHub Actions connects to AWS through OIDC, with no long-lived access keys.</li>
+      </ul>
+      <p class="links">
+        <a href="https://github.com/danielopio/serverless-saas-api">Source and README</a>
+        <a class="secondary" href="https://w9c5dlgrik.execute-api.us-east-2.amazonaws.com/items?id=demo">API endpoint</a>
+      </p>
+      <p class="note">An unauthenticated request is expected to return 401.</p>
+    </div>
+
     <h2>Certifications</h2>
-    <p>AWS Certified Solutions Architect – Associate · Cisco CCNA · Graduate Diploma in Cybersecurity and AI Governance Frameworks (2020)</p>
-  </div>
+    <ul class="plain-list">
+      <li>AWS Certified Solutions Architect – Associate (AWS SAA)</li>
+      <li>Cisco Certified Network Associate – (CCNA)</li>
+    </ul>
 
-  <footer>This page is a static site on S3 behind CloudFront, deployed with Terraform.</footer>
+    <h2>Education</h2>
+    <ul class="plain-list">
+      <li>Graduate Diploma in Cybersecurity and AI Governance Frameworks · 2020</li>
+      <li>Bachelor of Laws · 2018</li>
+    </ul>
+
+    <hr class="sep">
+    <footer>Hosted on S3 and CloudFront, with infrastructure deployed through Terraform.</footer>
+  </div>
 </main>
 </body>
 </html>
