@@ -4,24 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Opio - Cloud Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-  body { font-family: Georgia, 'Times New Roman', serif; margin: 0; background: #f7f9fa; color: #0f1419; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
-  h1 { font-size: 34px; margin: 0 0 6px; }
-  .sub { color: #536471; font-size: 17px; margin: 0 0 10px; }
-  .intro { line-height: 1.55; margin: 0 0 14px; }
-  .top-links { margin: 0 0 36px; }
-  .top-links a { color: #0f6caf; margin-right: 14px; }
-  .card { background: #ffffff; border: 1px solid #e3e8eb; border-radius: 14px; padding: 28px; margin-bottom: 24px; }
-  .card h2 { margin: 0 0 4px; font-size: 24px; }
-  .card .tag { color: #0f6caf; font-size: 14px; margin: 0 0 16px; }
-  .card p { line-height: 1.55; }
-  ul { line-height: 1.7; padding-left: 20px; }
-  .links a { display: inline-block; margin: 10px 14px 0 0; color: #0f6caf; }
-  .certs { margin-top: 36px; }
-  .certs h2 { font-size: 20px; margin: 0 0 6px; }
-  .certs p { color: #536471; line-height: 1.55; margin: 0; }
-  footer { color: #536471; font-size: 14px; margin-top: 40px; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; background: #f4f6f8; color: #0f1419; -webkit-font-smoothing: antialiased; }
+  main { max-width: 780px; margin: 0 auto; padding: 64px 24px 72px; }
+  h1 { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .sub { color: #0f6caf; font-size: 16px; font-weight: 600; margin: 0 0 16px; }
+  .intro { font-size: 17px; line-height: 1.6; color: #2b3a44; margin: 0 0 24px; max-width: 640px; }
+  .top-links { margin: 0 0 48px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; }
+  .btn-primary { background: #0f1419; color: #ffffff; }
+  .btn-primary:hover { background: #2b3a44; }
+  .btn-outline { background: #ffffff; color: #0f1419; border: 1.5px solid #0f1419; }
+  .btn-outline:hover { background: #eef3f6; }
+  .card { background: #ffffff; border: 1px solid #e3e8eb; border-top: 4px solid #0f6caf; border-radius: 14px; padding: 30px; margin-bottom: 26px; box-shadow: 0 2px 10px rgba(15, 20, 25, 0.05); }
+  .card h2 { margin: 0 0 12px; font-size: 23px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .tags { margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { background: #eef4f9; color: #0f6caf; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+  .card p { line-height: 1.6; color: #2b3a44; margin: 0 0 14px; }
+  ul { line-height: 1.65; padding-left: 20px; margin: 0 0 6px; color: #2b3a44; }
+  li { margin-bottom: 5px; }
+  .links { margin-top: 18px; padding-top: 16px; border-top: 1px solid #eef1f3; display: flex; gap: 10px; flex-wrap: wrap; }
+  .links a { display: inline-block; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; background: #0f6caf; color: #ffffff; }
+  .links a:hover { background: #0b5589; }
+  .links a.secondary { background: #eef4f9; color: #0f6caf; }
+  .links a.secondary:hover { background: #ddebf5; }
+  .certs { margin-top: 44px; }
+  .certs h2 { font-size: 19px; font-weight: 800; margin: 0 0 8px; }
+  .certs p { color: #536471; line-height: 1.6; margin: 0; font-size: 15px; }
+  footer { color: #8a9aa5; font-size: 13.5px; margin-top: 48px; }
 </style>
 </head>
 <body>
@@ -30,13 +44,13 @@
   <p class="sub">Cloud and Network Engineer · AWS Certified Solutions Architect – Associate · Cisco CCNA</p>
   <p class="intro">I build AWS infrastructure with Terraform and ship it through CI/CD. My background is networking and security, so I care about what is reachable, what isn't, and how to prove it.</p>
   <p class="top-links">
-    <a href="https://github.com/danielopio">GitHub</a>
-    <a href="mailto:danielbopio@gmail.com">Email</a>
+    <a class="btn btn-primary" href="https://github.com/danielopio">GitHub</a>
+    <a class="btn btn-outline" href="mailto:danielbopio@gmail.com">Email</a>
   </p>
 
   <div class="card">
     <h2>Three-tier web app with an event-driven order pipeline</h2>
-    <p class="tag">ECS Fargate · ALB · RDS PostgreSQL · SQS · Lambda · EventBridge · Step Functions · Terraform</p>
+    <p class="tags"><span>ECS Fargate</span><span>ALB</span><span>RDS PostgreSQL</span><span>SQS</span><span>Lambda</span><span>EventBridge</span><span>Step Functions</span><span>Terraform</span></p>
     <p>A containerised app in a custom VPC, with a private database and an asynchronous order pipeline. Orders return instantly and are processed in the background.</p>
     <ul>
       <li>Database has no public address; security groups admit only the app and two Lambdas</li>
@@ -47,13 +61,13 @@
     </ul>
     <p class="links">
       <a href="https://github.com/danielopio/three-tier-app">Source and README</a>
-      <a href="http://three-tier-app-alb-2084908266.us-east-2.elb.amazonaws.com">Live app (runs for demos and is destroyed between them, so this link is live only while a demo is up)</a>
+      <a class="secondary" href="http://three-tier-app-alb-2084908266.us-east-2.elb.amazonaws.com">Live app (runs for demos and is destroyed between them, so this link is live only while a demo is up)</a>
     </p>
   </div>
 
   <div class="card">
     <h2>Serverless SaaS API</h2>
-    <p class="tag">API Gateway · Lambda · DynamoDB · Cognito · Terraform · GitHub Actions</p>
+    <p class="tags"><span>API Gateway</span><span>Lambda</span><span>DynamoDB</span><span>Cognito</span><span>Terraform</span><span>GitHub Actions</span></p>
     <p>A multi-user API with real sign-in. Each user sees only their own data, even if they guess another user's item ID.</p>
     <ul>
       <li>Every resource in Terraform, state in S3 with locking</li>
@@ -62,7 +76,7 @@
     </ul>
     <p class="links">
       <a href="https://github.com/danielopio/serverless-saas-api">Source and README</a>
-      <a href="https://w9c5dlgrik.execute-api.us-east-2.amazonaws.com/items?id=demo">Live API (returns 401 without a token, by design)</a>
+      <a class="secondary" href="https://w9c5dlgrik.execute-api.us-east-2.amazonaws.com/items?id=demo">Live API (returns 401 without a token, by design)</a>
     </p>
   </div>
 
